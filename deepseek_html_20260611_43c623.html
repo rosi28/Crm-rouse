@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HospiStaff CRM Pro | OmniCRM Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0f1c 0%, #0c1222 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .crm-container { max-width: 1600px; width: 100%; margin: 0 auto; }
+
+        /* Header principal */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 25, 45, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 12px 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(76, 130, 210, 0.2);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { background: linear-gradient(135deg, #c49a6c, #a87d4f); width: 45px; height: 45px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .logo-text { font-weight: 700; font-size: 1.3rem; color: white; }
+        .logo-text span { color: #c49a6c; }
+        .header-stats { display: flex; gap: 20px; }
+        .header-stat { text-align: center; }
+        .header-stat-value { font-weight: 800; font-size: 1.2rem; color: #c49a6c; }
+        .header-stat-label { font-size: 0.6rem; color: #8b9bb0; }
+
+        /* Layout principal 2 columnas */
+        .crm-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+        }
+
+        /* ========== PANEL LATERAL IZQUIERDO ========== */
+        .sidebar-panel {
+            background: rgba(18, 25, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 20px;
+            border: 1px solid rgba(76, 130, 210, 0.2);
+            height: fit-content;
+        }
+
+        .hub-header { text-align: center; margin-bottom: 20px; }
+        .hub-header h2 { font-size: 1.2rem; color: white; }
+        .hub-header p { font-size: 0.6rem; color: #6b7280; }
+
+        .main-node { display: flex; justify-content: center; margin-bottom: 25px; }
+        .circle-main {
+            width: 110px; height: 110px;
+            background: linear-gradient(145deg, #131b2f, #0d1222);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(196, 154, 108, 0.4);
+            position: relative;
+        }
+        .circle-main::before {
+            content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%;
+            border: 1px solid rgba(196, 154, 108, 0.5); animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.4); opacity: 0; } }
+        .circle-main i { font-size: 1.5rem; color: #c49a6c; }
+        .circle-main span { font-size: 0.9rem; font-weight: 800; color: white; text-align: center; }
+
+        /* Logros compactos */
+        .achievements-compact {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        .achievement-item { text-align: center; }
+        .achievement-item .num { font-size: 1.1rem; font-weight: 800; color: #c49a6c; }
+        .achievement-item .label { font-size: 0.55rem; color: #8b9bb0; }
+
+        /* Nodos satélite */
+        .nodes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+        .node-card {
+            background: rgba(18, 25, 45, 0.7);
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid rgba(76, 130, 210, 0.2);
+        }
+        .node-card .number { font-size: 1.6rem; font-weight: 800; color: #4c82d2; }
+        .node-card .title { font-size: 0.65rem; color: #cbd5e1; }
+
+        .bottom-nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+        .bottom-node {
+            background: rgba(18, 25, 45, 0.7);
+            border-radius: 14px;
+            padding: 8px;
+            text-align: center;
+        }
+        .bottom-node i { color: #4c82d2; font-size: 1rem; }
+        .bottom-node .number { font-size: 0.9rem; font-weight: 700; color: #4c82d2; }
+
+        /* Enlaces sociales */
+        .social-links {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        .social-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px; }
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.03);
+            transition: all 0.2s;
+        }
+        .social-link:hover { background: rgba(196, 154, 108, 0.15); transform: translateY(-2px); }
+        .social-link i { font-size: 0.9rem; }
+        .social-link span { font-size: 0.55rem; color: #cbd5e1; }
+        .social-link.tiktok i { color: white; }
+        .social-link.web i { color: #4c82d2; }
+        .social-link.facebook i { color: #1877f2; }
+        .social-link.whatsapp i { color: #25D366; }
+        .social-link.email i { color: #f59e0b; }
+
+        /* ========== PANEL PRINCIPAL CRM ========== */
+        .main-panel {
+            background: rgba(18, 25, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid rgba(76, 130, 210, 0.2);
+        }
+
+        /* Tabs de navegación CRM */
+        .crm-tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid rgba(76, 130, 210, 0.3);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .crm-tab {
+            padding: 8px 20px;
+            background: transparent;
+            border: none;
+            color: #8b9bb0;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 20px 20px 0 0;
+            transition: all 0.2s;
+        }
+        .crm-tab.active {
+            background: rgba(196, 154, 108, 0.2);
+            color: #c49a6c;
+            border-bottom: 2px solid #c49a6c;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Formularios */
+        .form-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            margin: 20px 0 15px 0;
+            padding-left: 12px;
+            border-left: 3px solid #c49a6c;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .form-group { margin-bottom: 5px; }
+        .form-group label { display: block; font-size: 0.7rem; font-weight: 500; color: #8b9bb0; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(10, 15, 28, 0.8);
+            border: 1px solid rgba(76, 130, 210, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #c49a6c;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c49a6c, #a87d4f);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 15px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(196, 154, 108, 0.3); }
+        .btn-secondary {
+            background: rgba(196, 154, 108, 0.2);
+            border: 1px solid rgba(196, 154, 108, 0.4);
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: #c49a6c;
+            font-weight: 500;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        /* Tabla de registros */
+        .records-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+        }
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(76, 130, 210, 0.2);
+        }
+        th { color: #c49a6c; font-weight: 600; }
+        td { color: #cbd5e1; }
+        .status-pendiente { color: #f59e0b; }
+        .status-confirmado { color: #10b981; }
+        .status-cancelado { color: #ef4444; }
+        .action-btn {
+            background: none;
+            border: none;
+            color: #4c82d2;
+            cursor: pointer;
+            margin: 0 4px;
+        }
+        .delete-btn { color: #ef4444; }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .kpi-card {
+            background: rgba(10, 15, 28, 0.6);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(76, 130, 210, 0.2);
+        }
+        .kpi-value { font-size: 1.6rem; font-weight: 800; color: #c49a6c; }
+        .kpi-label { font-size: 0.65rem; color: #8b9bb0; margin-top: 5px; }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.6rem;
+            color: #4a5568;
+        }
+
+        @media (max-width: 1000px) {
+            .crm-layout { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="crm-container">
+    <!-- Header superior -->
+    <div class="main-header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-hotel"></i></div>
+            <div class="logo-text">Hospi<span>Staff</span> CRM Pro</div>
+        </div>
+        <div class="header-stats">
+            <div class="header-stat"><div class="header-stat-value" id="totalCotizaciones">0</div><div class="header-stat-label">Cotizaciones</div></div>
+            <div class="header-stat"><div class="header-stat-value" id="totalStaffRequerido">0</div><div class="header-stat-label">Staff Requerido</div></div>
+            <div class="header-stat"><div class="header-stat-value" id="ingresosEstimados">S/0</div><div class="header-stat-label">Ingresos Estimados</div></div>
+        </div>
+    </div>
+
+    <div class="crm-layout">
+        <!-- Panel lateral izquierdo - OmniCRM Hub -->
+        <div class="sidebar-panel">
+            <div class="hub-header">
+                <h2>OMNICRM HUB</h2>
+                <p>Conectado al OmniCRM</p>
+            </div>
+            <div class="main-node">
+                <div class="circle-main">
+                    <i class="fas fa-hotel"></i>
+                    <span>HospiStaff</span>
+                </div>
+            </div>
+
+            <!-- Logros -->
+            <div class="achievements-compact">
+                <div class="achievement-item"><div class="num">+500</div><div class="label">Eventos</div></div>
+                <div class="achievement-item"><div class="num">98%</div><div class="label">Satisfacción</div></div>
+                <div class="achievement-item"><div class="num">+200</div><div class="label">Clientes</div></div>
+                <div class="achievement-item"><div class="num">&lt;1h</div><div class="label">Respuesta</div></div>
+            </div>
+
+            <!-- Nodos -->
+            <div class="nodes-grid">
+                <div class="node-card"><div class="number">8</div><div class="title">Mailing</div></div>
+                <div class="node-card"><div class="number">10</div><div class="title">WhatsApp</div></div>
+                <div class="node-card"><div class="number">7</div><div class="title">CRM</div></div>
+                <div class="node-card"><div class="number">6</div><div class="title">Web/Motor</div></div>
+            </div>
+            <div class="bottom-nodes">
+                <div class="bottom-node"><i class="fas fa-chart-line"></i><div class="number">5</div></div>
+                <div class="bottom-node"><i class="fas fa-chart-pie"></i><div class="number">12</div></div>
+                <div class="bottom-node"><i class="fas fa-file-alt"></i><div class="number">4</div></div>
+            </div>
+
+            <!-- Enlaces reales -->
+            <div class="social-links">
+                <div class="social-row">
+                    <a href="https://www.tiktok.com/@hospistaff" target="_blank" class="social-link tiktok"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+                    <a href="https://henderlabs-e443a.web.app/cenfotur/AdministracionHotelera/ECommerceMarketingDigitalVI/HospiStaff/index.html" target="_blank" class="social-link web"><i class="fas fa-globe"></i><span>Web</span></a>
+                    <a href="https://www.facebook.com/hospistaff" target="_blank" class="social-link facebook"><i class="fab fa-facebook-f"></i><span>FB</span></a>
+                    <a href="https://wa.me/51920654439" target="_blank" class="social-link whatsapp"><i class="fab fa-whatsapp"></i><span>WA</span></a>
+                    <a href="mailto:hospistaffcusco@gmail.com" class="social-link email"><i class="fas fa-envelope"></i><span>Mail</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel principal CRM -->
+        <div class="main-panel">
+            <!-- Tabs -->
+            <div class="crm-tabs">
+                <button class="crm-tab active" data-tab="nuevo">+ Nuevo Cliente/Evento</button>
+                <button class="crm-tab" data-tab="lista">📋 Lista de Solicitudes</button>
+                <button class="crm-tab" data-tab="dashboard">📊 Dashboard KPIs</button>
+            </div>
+
+            <!-- Tab 1: Nuevo registro -->
+            <div id="tab-nuevo" class="tab-content active">
+                <form id="crmForm">
+                    <div class="form-section-title"><i class="fas fa-user"></i> Datos del Cliente</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nombre completo *</label><input type="text" id="clienteNombre" required></div>
+                        <div class="form-group"><label>Teléfono *</label><input type="tel" id="clienteTelefono" required></div>
+                        <div class="form-group"><label>Email *</label><input type="email" id="clienteEmail" required></div>
+                        <div class="form-group"><label>Empresa / Hotel</label><input type="text" id="clienteEmpresa"></div>
+                        <div class="form-group"><label>RUC / DNI</label><input type="text" id="clienteDocumento" placeholder="Opcional"></div>
+                        <div class="form-group"><label>Dirección</label><input type="text" id="clienteDireccion" placeholder="Opcional"></div>
+                    </div>
+
+                    <div class="form-section-title"><i class="fas fa-calendar-alt"></i> Datos del Evento</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nombre del Evento *</label><input type="text" id="eventoNombre" required></div>
+                        <div class="form-group"><label>Fecha del Evento *</label><input type="date" id="eventoFecha" required></div>
+                        <div class="form-group"><label>Hora de inicio</label><input type="time" id="eventoHoraInicio"></div>
+                        <div class="form-group"><label>Hora de fin</label><input type="time" id="eventoHoraFin"></div>
+                        <div class="form-group"><label>Lugar / Dirección *</label><input type="text" id="eventoLugar" required></div>
+                        <div class="form-group"><label>Tipo de Servicio *</label>
+                            <select id="eventoServicio" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="recepción">Recepción y Bienvenida Corporativa</option>
+                                <option value="refuerzo">Refuerzo Operativo (Temporada Alta)</option>
+                                <option value="recepcionistas">Recepcionistas Bilingües & Concierge</option>
+                                <option value="mozos">Mozos y Personal para Catering</option>
+                                <option value="anfitrionas">Anfitrionas y Azafatas</option>
+                                <option value="bodas">Personal para Bodas</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Cantidad de Staff *</label><input type="number" id="eventoCantidad" min="1" value="2" required></div>
+                        <div class="form-group"><label>Horas estimadas</label><input type="number" id="eventoHoras" value="4" step="1"></div>
+                    </div>
+
+                    <div class="form-section-title"><i class="fas fa-chart-line"></i> Información Financiera & Staff</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Valor por hora (S/.)</label><input type="number" id="eventoValorHora" value="25" step="5"></div>
+                        <div class="form-group"><label>Total estimado (S/.)</label><input type="text" id="eventoTotal" readonly style="background:#1a2538;"></div>
+                        <div class="form-group"><label>Staff asignado (nombres)</label><input type="text" id="eventoStaffAsignado" placeholder="Ej: Ana, Juan, Carlos"></div>
+                        <div class="form-group"><label>Estado</label>
+                            <select id="eventoEstado">
+                                <option value="pendiente">Pendiente</option>
+                                <option value="confirmado">Confirmado</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group"><label>Notas adicionales / Requerimientos especiales</label><textarea id="eventoNotas" rows="2" placeholder="Idiomas, uniforme, etc."></textarea></div>
+                    
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar Solicitud</button>
+                </form>
+            </div>
+
+            <!-- Tab 2: Lista de solicitudes -->
+            <div id="tab-lista" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <span class="form-section-title" style="margin:0">Todas las solicitudes</span>
+                    <button class="btn-secondary" id="exportBtn"><i class="fas fa-download"></i> Exportar CSV</button>
+                </div>
+                <div class="records-table">
+                    <table id="solicitudesTable">
+                        <thead>
+                            <tr><th>Cliente</th><th>Teléfono</th><th>Evento</th><th>Fecha</th><th>Staff</th><th>Total S/.</th><th>Estado</th><th>Acciones</th></tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 3: Dashboard KPIs -->
+            <div id="tab-dashboard" class="tab-content">
+                <div class="kpi-grid">
+                    <div class="kpi-card"><div class="kpi-value" id="kpiTotalEventos">0</div><div class="kpi-label">Total Eventos</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpiStaffTotal">0</div><div class="kpi-label">Staff Requerido</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpiIngresos">S/0</div><div class="kpi-label">Ingresos Estimados</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpiConfirmados">0</div><div class="kpi-label">Eventos Confirmados</div></div>
+                </div>
+                <div class="form-section-title">Próximos eventos (7 días)</div>
+                <div class="records-table">
+                    <table>
+                        <thead><tr><th>Evento</th><th>Cliente</th><th>Fecha</th><th>Staff</th><th>Lugar</th></tr></thead>
+                        <tbody id="proximosEventos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-info">
+        <span id="currentDate"></span> · <span id="currentTime"></span> · <i class="fas fa-database"></i> Datos almacenados localmente
+    </div>
+</div>
+
+<script>
+    let solicitudes = [];
+
+    // Cargar datos
+    function loadData() {
+        const saved = localStorage.getItem('hospistaff_crm_pro');
+        if (saved) {
+            solicitudes = JSON.parse(saved);
+        } else {
+            solicitudes = [
+                { id: 1, clienteNombre: "Carlos Mendoza", clienteTelefono: "+51 984 123 456", clienteEmail: "carlos@eventoscorp.com", clienteEmpresa: "Eventos Corp", clienteDocumento: "", clienteDireccion: "", eventoNombre: "Congreso Anual", eventoFecha: "2025-07-15", eventoHoraInicio: "09:00", eventoHoraFin: "18:00", eventoLugar: "Centro de Convenciones Cusco", eventoServicio: "recepcionistas", eventoCantidad: 4, eventoHoras: 8, eventoValorHora: 30, eventoTotal: 960, eventoStaffAsignado: "Ana, María", eventoEstado: "confirmado", eventoNotas: "Requieren inglés" },
+                { id: 2, clienteNombre: "Lucía Aranda", clienteTelefono: "+51 976 543 210", clienteEmail: "laranda@hotelboutique.com", clienteEmpresa: "Hotel Boutique Cusco", clienteDocumento: "", clienteDireccion: "", eventoNombre: "Temporada Alta", eventoFecha: "2025-08-20", eventoHoraInicio: "07:00", eventoHoraFin: "15:00", eventoLugar: "Hotel Boutique", eventoServicio: "refuerzo", eventoCantidad: 6, eventoHoras: 8, eventoValorHora: 22, eventoTotal: 1056, eventoStaffAsignado: "Carlos, Luis, Pedro", eventoEstado: "pendiente", eventoNotas: "" }
+            ];
+            saveData();
+        }
+        renderAll();
+        updateKPIs();
+    }
+
+    function saveData() { localStorage.setItem('hospistaff_crm_pro', JSON.stringify(solicitudes)); }
+
+    // Calcular total automático
+    function calcularTotal() {
+        const cantidad = parseInt(document.getElementById('eventoCantidad').value) || 0;
+        const horas = parseInt(document.getElementById('eventoHoras').value) || 0;
+        const valorHora = parseInt(document.getElementById('eventoValorHora').value) || 0;
+        const total = cantidad * horas * valorHora;
+        document.getElementById('eventoTotal').value = total;
+    }
+    document.getElementById('eventoCantidad').addEventListener('input', calcularTotal);
+    document.getElementById('eventoHoras').addEventListener('input', calcularTotal);
+    document.getElementById('eventoValorHora').addEventListener('input', calcularTotal);
+
+    // Guardar nueva solicitud
+    document.getElementById('crmForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cantidad = parseInt(document.getElementById('eventoCantidad').value);
+        const horas = parseInt(document.getElementById('eventoHoras').value);
+        const valorHora = parseInt(document.getElementById('eventoValorHora').value);
+        const total = cantidad * horas * valorHora;
+
+        const nueva = {
+            id: Date.now(),
+            clienteNombre: document.getElementById('clienteNombre').value,
+            clienteTelefono: document.getElementById('clienteTelefono').value,
+            clienteEmail: document.getElementById('clienteEmail').value,
+            clienteEmpresa: document.getElementById('clienteEmpresa').value,
+            clienteDocumento: document.getElementById('clienteDocumento').value,
+            clienteDireccion: document.getElementById('clienteDireccion').value,
+            eventoNombre: document.getElementById('eventoNombre').value,
+            eventoFecha: document.getElementById('eventoFecha').value,
+            eventoHoraInicio: document.getElementById('eventoHoraInicio').value,
+            eventoHoraFin: document.getElementById('eventoHoraFin').value,
+            eventoLugar: document.getElementById('eventoLugar').value,
+            eventoServicio: document.getElementById('eventoServicio').value,
+            eventoCantidad: cantidad,
+            eventoHoras: horas,
+            eventoValorHora: valorHora,
+            eventoTotal: total,
+            eventoStaffAsignado: document.getElementById('eventoStaffAsignado').value,
+            eventoEstado: document.getElementById('eventoEstado').value,
+            eventoNotas: document.getElementById('eventoNotas').value
+        };
+        solicitudes.unshift(nueva);
+        saveData();
+        renderAll();
+        updateKPIs();
+        document.getElementById('crmForm').reset();
+        document.getElementById('eventoTotal').value = '';
+        alert('✓ Solicitud guardada correctamente');
+    });
+
+    function renderAll() {
+        renderTable();
+        renderProximosEventos();
+        updateHeaderStats();
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        if (!tbody) return;
+        if (solicitudes.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center">No hay solicitudes</td></tr>';
+            return;
+        }
+        const serviciosMap = { 'recepción': 'Recepción', 'refuerzo': 'Refuerzo', 'recepcionistas': 'Recepcionistas', 'mozos': 'Mozos', 'anfitrionas': 'Anfitrionas', 'bodas': 'Bodas' };
+        tbody.innerHTML = solicitudes.map(s => `
+            <tr>
+                <td>${s.clienteNombre}</td>
+                <td>${s.clienteTelefono}</td>
+                <td>${s.eventoNombre}</td>
+                <td>${s.eventoFecha}</td>
+                <td>${s.eventoCantidad}</td>
+                <td>S/${s.eventoTotal}</td>
+                <td class="status-${s.eventoEstado}">${s.eventoEstado.toUpperCase()}</td>
+                <td><button class="action-btn" onclick="editSolicitud(${s.id})"><i class="fas fa-edit"></i></button><button class="action-btn delete-btn" onclick="deleteSolicitud(${s.id})"><i class="fas fa-trash"></i></button></td>
+            </tr>
+        `).join('');
+    }
+
+    function deleteSolicitud(id) {
+        if (confirm('¿Eliminar esta solicitud?')) {
+            solicitudes = solicitudes.filter(s => s.id !== id);
+            saveData();
+            renderAll();
+            updateKPIs();
+        }
+    }
+
+    function editSolicitud(id) {
+        const s = solicitudes.find(s => s.id === id);
+        if (!s) return;
+        // Cargar en el formulario (simplificado)
+        document.getElementById('clienteNombre').value = s.clienteNombre;
+        document.getElementById('clienteTelefono').value = s.clienteTelefono;
+        document.getElementById('clienteEmail').value = s.clienteEmail;
+        document.getElementById('clienteEmpresa').value = s.clienteEmpresa || '';
+        document.getElementById('eventoNombre').value = s.eventoNombre;
+        document.getElementById('eventoFecha').value = s.eventoFecha;
+        document.getElementById('eventoLugar').value = s.eventoLugar;
+        document.getElementById('eventoServicio').value = s.eventoServicio;
+        document.getElementById('eventoCantidad').value = s.eventoCantidad;
+        document.getElementById('eventoHoras').value = s.eventoHoras;
+        document.getElementById('eventoValorHora').value = s.eventoValorHora;
+        document.getElementById('eventoTotal').value = s.eventoTotal;
+        document.getElementById('eventoStaffAsignado').value = s.eventoStaffAsignado || '';
+        document.getElementById('eventoEstado').value = s.eventoEstado;
+        document.getElementById('eventoNotas').value = s.eventoNotas || '';
+        // Cambiar a tab nuevo
+        document.querySelector('[data-tab="nuevo"]').click();
+        // Eliminar el original y guardar como nuevo después
+        deleteSolicitud(id);
+        alert('Puede editar y guardar como nueva solicitud');
+    }
+
+    function updateKPIs() {
+        const totalEventos = solicitudes.length;
+        const staffTotal = solicitudes.reduce((sum, s) => sum + (s.eventoCantidad || 0), 0);
+        const ingresos = solicitudes.reduce((sum, s) => sum + (s.eventoTotal || 0), 0);
+        const confirmados = solicitudes.filter(s => s.eventoEstado === 'confirmado').length;
+        document.getElementById('kpiTotalEventos').innerText = totalEventos;
+        document.getElementById('kpiStaffTotal').innerText = staffTotal;
+        document.getElementById('kpiIngresos').innerText = `S/${ingresos}`;
+        document.getElementById('kpiConfirmados').innerText = confirmados;
+    }
+
+    function updateHeaderStats() {
+        const totalCotizaciones = solicitudes.length;
+        const totalStaff = solicitudes.reduce((sum, s) => sum + (s.eventoCantidad || 0), 0);
+        const ingresos = solicitudes.reduce((sum, s) => sum + (s.eventoTotal || 0), 0);
+        document.getElementById('totalCotizaciones').innerText = totalCotizaciones;
+        document.getElementById('totalStaffRequerido').innerText = totalStaff;
+        document.getElementById('ingresosEstimados').innerText = `S/${ingresos}`;
+    }
+
+    function renderProximosEventos() {
+        const tbody = document.getElementById('proximosEventos');
+        if (!tbody) return;
+        const hoy = new Date();
+        const proximos = solicitudes.filter(s => new Date(s.eventoFecha) >= hoy).sort((a,b) => new Date(a.eventoFecha) - new Date(b.eventoFecha)).slice(0, 10);
+        if (proximos.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5">No hay eventos próximos</td></tr>';
+            return;
+        }
+        tbody.innerHTML = proximos.map(s => `
+            <tr>
+                <td>${s.eventoNombre}</td>
+                <td>${s.clienteNombre}</td>
+                <td>${s.eventoFecha}</td>
+                <td>${s.eventoCantidad} personas</td>
+                <td>${s.eventoLugar}</td>
+            </tr>
+        `).join('');
+    }
+
+    // Tabs
+    document.querySelectorAll('.crm-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.crm-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const tabId = tab.getAttribute('data-tab');
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        });
+    });
+
+    // Exportar CSV
+    document.getElementById('exportBtn').addEventListener('click', () => {
+        if (solicitudes.length === 0) return alert('No hay datos');
+        const headers = ['ID','Cliente','Teléfono','Email','Empresa','Evento','Fecha','Lugar','Servicio','Staff','Horas','ValorHora','Total','Estado','Notas'];
+        const rows = solicitudes.map(s => [s.id, s.clienteNombre, s.clienteTelefono, s.clienteEmail, s.clienteEmpresa, s.eventoNombre, s.eventoFecha, s.eventoLugar, s.eventoServicio, s.eventoCantidad, s.eventoHoras, s.eventoValorHora, s.eventoTotal, s.eventoEstado, s.eventoNotas]);
+        const csv = [headers, ...rows].map(row => row.map(cell => `"${cell || ''}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'hospistaff_crm.csv';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    });
+
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById('currentDate').innerText = now.toLocaleDateString('es-ES');
+        document.getElementById('currentTime').innerText = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+    loadData();
+    calcularTotal();
+</script>
+</body>
+</html>
